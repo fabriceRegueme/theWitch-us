@@ -156,7 +156,97 @@ details.snd[open] summary{margin-bottom:10px}
 #filters #fsel{flex:1 1 150px;min-width:0}
 .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
 @media (prefers-reduced-motion:reduce){.in{transition:none}}
+
+#sv{max-width:360px;margin:0 auto}
+#sv .cw{max-width:340px;margin:0 auto}
+#sv .prg{height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;max-width:340px;margin:0 auto 8px}
+#sv .prg i{display:block;height:100%;background:#22e6f2;transition:width .2s}
+#sv .pos{text-align:center;font:500 .9rem var(--sans);margin:0 0 12px;opacity:.85}
+#sv .ctl{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:18px;flex-wrap:wrap}
+#sv .ctl .chip{min-width:0;padding:11px 18px;font-size:1rem}
+#sv .ctl .yes{background:#2f7d32;border-color:#2f7d32;color:#fff}
+#sv .ctl .no{background:#b3261e;border-color:#b3261e;color:#fff}
+#sv .tip{text-align:center;font:.8rem var(--sans);opacity:.7;margin-top:14px}
+
+/* ===== Design inspiré de la couverture ===== */
+.face{
+  background:radial-gradient(120% 75% at 50% 0%,rgba(34,230,242,.26),transparent 62%),radial-gradient(90% 55% at 50% 118%,rgba(255,110,40,.30),transparent 66%),linear-gradient(165deg,#0c424a,#031417 72%);
+  color:#eafcff;border:1px solid rgba(34,230,242,.5);border-radius:14px;
+  box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 20px rgba(34,230,242,.12);
+}
+.face::after{border:1px solid rgba(34,230,242,.28);border-radius:10px}
+.face.back{
+  background:radial-gradient(110% 70% at 50% 0%,rgba(255,45,85,.34),transparent 64%),radial-gradient(90% 55% at 50% 118%,rgba(255,122,60,.42),transparent 66%),linear-gradient(165deg,#2c0d16,#0b0507 74%);
+  border-color:rgba(255,122,60,.6);box-shadow:0 10px 22px rgba(0,0,0,.55),0 0 20px rgba(255,90,60,.16);
+}
+.face.back::after{border-color:rgba(255,122,60,.32)}
+.word{font-family:'Barlow Condensed','Outfit',system-ui,sans-serif;font-weight:700;font-size:clamp(1.4rem,4.2vw,1.85rem);line-height:1.05;text-transform:uppercase;letter-spacing:.05em;color:#fff;text-shadow:0 0 16px rgba(34,230,242,.6)}
+.face.back .word{text-shadow:0 0 16px rgba(255,122,60,.6)}
+.pron{color:#8fe9f0;font-size:.88rem;margin-top:10px}
+.face.back .pron{color:#ffc9ab}
+.tag{color:#a6d3d7;font-size:.76rem;margin-top:10px}
+.face.back .tag{color:#ffdcc9;font-style:italic}
+.corner{color:#22e6f2}
+.corner.red{color:#ff4d6d}
+.face.back .corner{color:#ff9a5c}
+.face.back .corner.red{color:#ff4d6d}
+.pip{opacity:.10;color:#22e6f2}
+.pip.red{color:#ff4d6d}
+.spk,.cw .kn{background:rgba(2,18,21,.88);border:1px solid rgba(34,230,242,.55);color:#eafcff;box-shadow:0 2px 8px rgba(0,0,0,.45)}
+.cw .kn{color:#4be08a}
+.cw .kn.no{color:#ff6b86}
+.cw.kd .card .face::after{border-color:#3ddc84;border-width:2px}
+.cw.ku .card .face::after{border-color:#ff4d6d;border-width:2px}
+.cw{transition:transform .18s}
+.cw:hover{transform:translateY(-4px)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.chap{font-family:'Barlow Condensed','Outfit',sans-serif;font-weight:700;font-size:1.7rem;text-transform:uppercase;letter-spacing:.06em;padding-bottom:6px;border-bottom:1px solid rgba(34,230,242,.28);background:linear-gradient(90deg,var(--cyan),var(--mag) 80%,var(--ora));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chap .dn{-webkit-text-fill-color:var(--ink)}
+h1{font-family:'Barlow Condensed','Outfit',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){.in{transition:none}.cw{transition:none}.cw:hover{transform:none}}
+
+/* ===== Harmonisation des autres sections ===== */
+.qbox,#gr details,.sc,.vt{
+  background:linear-gradient(165deg,rgba(14,74,80,.62),rgba(2,18,21,.94));
+  color:#eafcff;border:1px solid rgba(34,230,242,.38);border-radius:14px;
+  box-shadow:0 8px 20px rgba(0,0,0,.45),0 0 16px rgba(34,230,242,.08);
+}
+.vt{border-collapse:separate;border-spacing:0}
+.qcount,.qpron,.sc .ex,#gr li span{color:#9fd9dd}
+.sc h3,.qword,.qres,#gr summary{color:#fff}
+.qword,.sc h3{font-family:'Barlow Condensed','Outfit',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.qword{font-size:clamp(1.8rem,6vw,2.5rem);text-shadow:0 0 14px rgba(34,230,242,.5)}
+.qres{background:linear-gradient(90deg,var(--cyan),var(--mag) 80%,var(--ora));-webkit-background-clip:text;background-clip:text;color:transparent}
+.qopt{background:rgba(34,230,242,.07);color:#eafcff;border:1px solid rgba(34,230,242,.38);transition:background .15s,border-color .15s}
+.qopt:hover:not(:disabled){background:rgba(34,230,242,.16);border-color:#22e6f2}
+.qopt.ok{background:rgba(61,220,132,.22);border-color:#3ddc84;color:#fff}
+.qopt.no{background:rgba(255,77,109,.22);border-color:#ff4d6d;color:#fff}
+.qopt:focus-visible,.qbtn:focus-visible,summary:focus-visible{outline:3px solid #ffd76a}
+.qbtn{font:600 .98rem var(--sans);color:#02171a;background:var(--cyan);border:0;border-radius:999px;padding:10px 18px;margin:10px 8px 0 0;cursor:pointer}
+.qbtn:hover{filter:brightness(1.12)}
+.qinput{background:rgba(0,0,0,.28);color:#fff;border:1px solid rgba(34,230,242,.45)}
+.qinput:focus-visible{outline:3px solid #ffd76a;outline-offset:2px}
+#gr details[open] summary{border-bottom:1px solid rgba(34,230,242,.25)}
+#gr li{border-top:1px dotted rgba(34,230,242,.25)}
+.vt th{background:rgba(34,230,242,.15);color:#fff;font-family:'Barlow Condensed','Outfit',sans-serif;text-transform:uppercase;letter-spacing:.06em;font-weight:700;font-size:1.05rem}
+.vt th,.vt td{border-bottom:1px solid rgba(34,230,242,.16)}
+.vt tr:last-child td{border-bottom:0}
+.vt tbody tr:hover td{background:rgba(34,230,242,.06)}
+.vt td:first-child{color:#fff}
+.pt{background:rgba(2,18,21,.85);color:#eafcff;border:1px solid rgba(34,230,242,.4);font-family:'Barlow Condensed','Outfit',sans-serif;font-size:1.15rem;letter-spacing:.04em;transition:background .15s,transform .15s}
+.pt:hover{transform:translateY(-2px);border-color:#22e6f2}
+.pt.o{background:linear-gradient(165deg,rgba(255,45,85,.35),rgba(255,122,60,.25));color:#fff;border-color:rgba(255,122,60,.7)}
+.pt.m{background:rgba(61,220,132,.22);color:#fff;border-color:#3ddc84}
+.sc{border-left:3px solid var(--cyan)}
+#v-mine .sc,#v-idioms .sc{border-left-color:var(--ora)}
+.sc b,.sc strong{color:#fff}
+#vs,#is,#pvs,.mwf{border:1px solid rgba(34,230,242,.45);background:rgba(0,0,0,.28);color:#fff}
+#vs::placeholder,#is::placeholder,#pvs::placeholder{color:#9fd9dd}
+.chip{border-color:rgba(34,230,242,.45)}
+select.chip:hover,button.chip:hover{border-color:#22e6f2;background-color:#13474d}
+.seg{border-color:rgba(34,230,242,.45)}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <main class="wrap">
@@ -191,6 +281,7 @@ details.snd[open] summary{margin-bottom:10px}
       <button class="chip" id="shuffle" type="button">Mélanger</button>
       <button class="chip" id="reset" type="button">Ordre du livre</button>
       <button class="chip" id="mode" type="button" aria-pressed="false">Français d’abord</button>
+      <button class="chip" id="study" type="button" aria-pressed="false">Mode étude</button>
     </div>
     <details class="snd">
       <summary>Son et voix</summary>
@@ -203,7 +294,9 @@ details.snd[open] summary{margin-bottom:10px}
     <span class="count" id="count" aria-live="polite"></span>
   </div>
   <p class="count" id="prog"></p>
+  <div id="sv" style="display:none"></div>
   <div class="grid" id="grid"></div>
+  <div class="bar" id="morebar" style="justify-content:center;margin-top:18px;display:none"><button class="chip" id="more" type="button"></button></div>
   <div class="bar" style="margin-top:20px"><button class="chip" id="exp" type="button">Copier la liste du vocabulaire</button><span class="count" id="expm"></span></div>
   <p class="help">Prononciation : « eu » comme dans <em>peur</em>, « dh » = <em>th</em> de <em>the</em> (langue entre les dents), majuscules = syllabe accentuée. Le bouton 🔊 de chaque carte prononce le mot en anglais américain, avec la voix de ton appareil.</p>
 </div>
@@ -1003,7 +1096,412 @@ var DATA=[
 ["toaster", "TÔS-teur", "grille-pain", 10, ["The toaster is broken.", "Le grille-pain est cassé."]],
 ["counter", "KAOUN-teur", "comptoir, plan de travail", 10, ["She leaned on the counter.", "Elle s’est appuyée sur le comptoir."]],
 ["to assume", "to eu-SOUM", "supposer", 10, ["I assume you’re hungry.", "Je suppose que tu as faim."]],
-["shower", "CHAOU-eur", "douche", 10, ["I took a long shower.", "J’ai pris une longue douche."]]
+["shower", "CHAOU-eur", "douche", 10, ["I took a long shower.", "J’ai pris une longue douche."]],
+["affronted", "eu-FREUN-tid", "offensé", 11, ["She was affronted by his tone.", "Elle était offensée par son ton."]],
+["alleged", "eu-LÈDJD", "présumé, prétendu", 11, ["The alleged thief ran away.", "Le voleur présumé s’est enfui."]],
+["assistance", "eu-SIS-teuns", "aide", 11, ["Do you need assistance?", "Avez-vous besoin d’aide ?"]],
+["babbling", "BA-b’ling", "babillant, marmonnant", 11, ["The baby was babbling happily.", "Le bébé babillait joyeusement."]],
+["bedside", "BÈD-saïd", "chevet", 11, ["A candle stood at the bedside.", "Une bougie était posée au chevet."]],
+["beset", "bi-SÈT", "assailli", 11, ["The town was beset by troubles.", "La ville était assaillie de problèmes."]],
+["bestowed", "bi-STÔD", "accordé, conféré", 11, ["The king bestowed a title on him.", "Le roi lui a conféré un titre."]],
+["bloodletting", "BLEUD-lè-ting", "saignée (soin ancien)", 11, ["Bloodletting was a common treatment.", "La saignée était un soin courant."]],
+["buttons", "BEU-t’nz", "boutons", 11, ["She fastened the buttons.", "Elle a boutonné sa robe."]],
+["cloak", "klôk", "cape", 11, ["He wore a dark cloak.", "Il portait une cape sombre."]],
+["cohosh", "KÔ-hosh", "actée à grappes (plante)", 11, ["Cohosh is an old medicinal herb.", "L’actée à grappes est une vieille plante médicinale."]],
+["to contemplate", "to KON-tem-plèït", "envisager, contempler", 11, ["He contemplated leaving.", "Il envisageait de partir."]],
+["to convince", "to keun-VINS", "convaincre", 11, ["I convinced her to stay.", "Je l’ai convaincue de rester."]],
+["crisp", "krisp", "croustillant, vif", 11, ["The autumn air was crisp.", "L’air d’automne était vif."]],
+["crone", "krôn", "vieille femme, sorcière", 11, ["The villagers feared the old crone.", "Les villageois craignaient la vieille sorcière."]],
+["demise", "di-MAÏZ", "disparition, mort", 11, ["The demise of the king shocked everyone.", "La mort du roi a choqué tout le monde."]],
+["downstream", "daoun-STRIM", "en aval", 11, ["The boat drifted downstream.", "Le bateau a dérivé en aval."]],
+["to encounter", "to in-KAOUN-teur", "rencontrer", 11, ["We encountered a stranger.", "Nous avons croisé un inconnu."]],
+["entrance", "ÈN-treuns", "entrée", 11, ["Wait at the entrance.", "Attends à l’entrée."]],
+["estate", "is-TÈÏT", "domaine, propriété", 11, ["The family owns a large estate.", "La famille possède un grand domaine."]],
+["to fasten", "to FA-s’n", "attacher", 11, ["Fasten your seatbelt.", "Attache ta ceinture."]],
+["flesh", "flèch", "chair", 11, ["The wound cut deep into the flesh.", "La blessure était profonde."]],
+["to flinch", "to FLINTCH", "tressaillir", 11, ["He flinched at the noise.", "Il a tressailli au bruit."]],
+["forthwith", "forth-OUITH", "sur-le-champ", 11, ["Come here forthwith!", "Viens ici sur-le-champ !"]],
+["hesitantly", "HÈ-zi-teunt-li", "avec hésitation", 11, ["She answered hesitantly.", "Elle a répondu avec hésitation."]],
+["hurries", "HEU-riz", "se dépêche", 11, ["She hurries home.", "Elle se dépêche de rentrer."]],
+["imagination", "i-ma-dji-NÈÏ-ch’n", "imagination", 11, ["You have a wild imagination.", "Tu as une imagination débordante."]],
+["imparted", "im-PAR-tid", "transmis", 11, ["He imparted his knowledge to her.", "Il lui a transmis son savoir."]],
+["incisions", "in-SI-j’nz", "incisions", 11, ["The doctor made two incisions.", "Le médecin a fait deux incisions."]],
+["to inquire", "to in-KOUAÏ-eur", "s’enquérir", 11, ["She inquired about his health.", "Elle s’est enquise de sa santé."]],
+["knuckles", "NEU-k’lz", "jointures, articulations", 11, ["His knuckles were white.", "Ses jointures étaient blanches."]],
+["lingering", "LING-gueu-ring", "persistant", 11, ["A lingering smell of smoke remained.", "Une odeur de fumée persistait."]],
+["midmorning", "mid-MOR-ning", "milieu de la matinée", 11, ["We left in midmorning.", "Nous sommes partis en milieu de matinée."]],
+["ministrations", "mi-nis-TRÈÏ-ch’nz", "soins, attentions", 11, ["Thanks to her ministrations, he recovered.", "Grâce à ses soins, il s’est rétabli."]],
+["nursemaid", "NEURS-mèïd", "nourrice, gouvernante", 11, ["The nursemaid watched the children.", "La gouvernante surveillait les enfants."]],
+["ominous", "O-mi-neus", "inquiétant, de mauvais augure", 11, ["Dark, ominous clouds gathered.", "De sombres nuages menaçants s’amassaient."]],
+["perches", "PEUR-tchiz", "se perche", 11, ["A bird perches on the fence.", "Un oiseau se perche sur la clôture."]],
+["perpetually", "peur-PÈ-tchou-eul-i", "perpétuellement", 11, ["He was perpetually late.", "Il était perpétuellement en retard."]],
+["remedies", "RÈ-meu-diz", "remèdes", 11, ["She sold herbal remedies.", "Elle vendait des remèdes aux plantes."]],
+["resolutely", "RÈ-zeu-lout-li", "résolument", 11, ["She resolutely refused.", "Elle a refusé résolument."]],
+["scalp", "skalp", "cuir chevelu", 11, ["My scalp itches.", "Mon cuir chevelu me démange."]],
+["seldom", "SEL-deum", "rarement", 11, ["She seldom goes out.", "Elle sort rarement."]],
+["sojourn", "SO-djeurn", "séjour", 11, ["His sojourn in Paris was brief.", "Son séjour à Paris a été bref."]],
+["strained", "strèïnd", "tendu, forcé", 11, ["His voice sounded strained.", "Sa voix semblait tendue."]],
+["stride", "straïd", "enjambée, pas", 11, ["She walked with a confident stride.", "Elle marchait d’un pas assuré."]],
+["swollen", "SOUÔ-l’n", "gonflé", 11, ["His ankle was swollen.", "Sa cheville était enflée."]],
+["to thrive", "to THRAÏV", "prospérer", 11, ["Plants thrive in the sun.", "Les plantes prospèrent au soleil."]],
+["to tremble", "to TREM-b’l", "trembler", 11, ["Her hands trembled.", "Ses mains tremblaient."]],
+["vexing", "VEK-sing", "contrariant", 11, ["It was a vexing problem.", "C’était un problème contrariant."]],
+["vigorously", "VI-geu-reus-li", "vigoureusement", 11, ["He shook his head vigorously.", "Il a secoué la tête vigoureusement."]],
+["wringing", "RING-ing", "tordant", 11, ["She was wringing her hands.", "Elle se tordait les mains."]],
+["visions", "VI-j’nz", "visions", 11, ["She had strange visions.", "Elle avait d’étranges visions."]],
+["worrisome", "OUEU-ri-seum", "inquiétant", 11, ["It was a worrisome sign.", "C’était un signe inquiétant."]],
+["advice", "ad-VAÏS", "conseil(s)", 12, ["Take my advice.", "Suis mon conseil."]],
+["to allow", "to eu-LAOU", "permettre", 12, ["I won’t allow it.", "Je ne le permettrai pas."]],
+["annoyed", "eu-NOÏD", "agacé", 12, ["She was annoyed by the delay.", "Elle était agacée par le retard."]],
+["arrival", "eu-RAÏ-v’l", "arrivée", 12, ["We awaited his arrival.", "Nous attendions son arrivée."]],
+["besides", "bi-SAÏDZ", "d’ailleurs, en plus de", 12, ["Besides, it’s too late.", "D’ailleurs, il est trop tard."]],
+["to bounce", "to BAOUNS", "rebondir", 12, ["The ball bounced away.", "La balle a rebondi."]],
+["comfort", "KEUM-feurt", "réconfort", 12, ["She found comfort in his words.", "Elle a trouvé du réconfort dans ses mots."]],
+["cottage", "KO-tidj", "chaumière, petite maison", 12, ["They live in a stone cottage.", "Ils vivent dans une chaumière en pierre."]],
+["cries", "kraïz", "cris, pleurs", 12, ["I heard cries from the street.", "J’ai entendu des cris dans la rue."]],
+["delayed", "di-LÈÏD", "retardé", 12, ["The train was delayed.", "Le train était en retard."]],
+["to discover", "to dis-KEU-veur", "découvrir", 12, ["They discovered a hidden door.", "Ils ont découvert une porte cachée."]],
+["to disobey", "to dis-eu-BÈÏ", "désobéir", 12, ["The child disobeyed his father.", "L’enfant a désobéi à son père."]],
+["distance", "DIS-teuns", "distance", 12, ["The village is a short distance away.", "Le village est à courte distance."]],
+["dressed", "drèst", "habillé", 12, ["She dressed quickly.", "Elle s’est habillée vite."]],
+["essence", "È-seuns", "essence, essentiel", 12, ["Time is of the essence.", "Le temps est essentiel."]],
+["expectation", "èk-spèk-TÈÏ-ch’n", "attente", 12, ["It exceeded my expectations.", "Cela a dépassé mes attentes."]],
+["focused", "FÔ-keust", "concentré", 12, ["He stayed focused on the road.", "Il est resté concentré sur la route."]],
+["frequented", "fri-KOUÈN-tid", "fréquenté", 12, ["It was a frequented path.", "C’était un chemin fréquenté."]],
+["glares", "glèrz", "regards noirs", 12, ["She gives him angry glares.", "Elle lui lance des regards noirs."]],
+["to hatch", "to HATCH", "éclore, mijoter (un plan)", 12, ["The eggs hatched.", "Les œufs ont éclos."]],
+["hoping", "HÔ-ping", "espérant", 12, ["I’m hoping for good news.", "J’espère de bonnes nouvelles."]],
+["journey", "DJEUR-ni", "voyage, trajet", 12, ["It was a long journey.", "C’était un long voyage."]],
+["to march", "to MARTCH", "marcher d’un pas ferme", 12, ["He marched into the room.", "Il est entré d’un pas ferme."]],
+["missing", "MI-sing", "manquant, disparu", 12, ["Two books are missing.", "Il manque deux livres."]],
+["practices", "PRAK-ti-siz", "pratiques", 12, ["Old practices were forgotten.", "Les anciennes pratiques étaient oubliées."]],
+["properly", "PRO-peur-li", "correctement", 12, ["Dress properly for the cold.", "Habille-toi correctement pour le froid."]],
+["purchase", "PEUR-tchis", "achat", 12, ["He made a purchase.", "Il a fait un achat."]],
+["queries", "KOUI-riz", "questions", 12, ["She answered all queries.", "Elle a répondu à toutes les questions."]],
+["racing", "RÈÏ-sing", "qui s’emballe, course", 12, ["Her heart was racing.", "Son cœur s’emballait."]],
+["to refuse", "to ri-FYOUZ", "refuser", 12, ["He refused to leave.", "Il a refusé de partir."]],
+["relief", "ri-LIF", "soulagement", 12, ["What a relief!", "Quel soulagement !"]],
+["repeats", "ri-PITS", "répète", 12, ["He repeats the question.", "Il répète la question."]],
+["to risk", "to RISK", "risquer", 12, ["Don’t risk your life.", "Ne risque pas ta vie."]],
+["selling", "SÈ-ling", "vendant", 12, ["They were selling apples.", "Ils vendaient des pommes."]],
+["sight", "saït", "vue, spectacle", 12, ["The sight made her gasp.", "Le spectacle l’a fait haleter."]],
+["sinks", "sinks", "s’enfonce, coule", 12, ["Her heart sinks.", "Son cœur se serre."]],
+["spurious", "SPYOU-ri-eus", "fallacieux, sans fondement", 12, ["The charge was spurious.", "L’accusation était sans fondement."]],
+["surge", "seurdj", "montée, afflux", 12, ["A surge of fear ran through her.", "Une montée de peur l’a traversée."]],
+["thoughtfully", "THOT-f’l-i", "pensivement", 12, ["She nodded thoughtfully.", "Elle a hoché la tête pensivement."]],
+["twinge", "touindj", "pincement, élancement", 12, ["He felt a twinge of guilt.", "Il a ressenti un pincement de culpabilité."]],
+["uncertain", "eun-SEUR-t’n", "incertain", 12, ["The future is uncertain.", "L’avenir est incertain."]],
+["uncomfortable", "eun-KEUM-feur-teu-b’l", "inconfortable, mal à l’aise", 12, ["I felt uncomfortable there.", "Je me sentais mal à l’aise là-bas."]],
+["usual", "YOU-jou-eul", "habituel", 12, ["He sat in his usual seat.", "Il s’est assis à sa place habituelle."]],
+["washes", "OUO-chiz", "lave", 12, ["She washes the dishes.", "Elle lave la vaisselle."]],
+["wholeheartedly", "hôl-HAR-tid-li", "de tout cœur", 12, ["I agree wholeheartedly.", "Je suis tout à fait d’accord."]],
+["wishes", "OUI-chiz", "souhaits, souhaite", 12, ["Make three wishes.", "Fais trois vœux."]],
+["square", "skouèr", "place (d’une ville), carré", 12, ["They met in the town square.", "Ils se sont retrouvés sur la place du village."]],
+["to follow", "to FO-lô", "suivre", 12, ["Follow me.", "Suis-moi."]],
+["direction", "di-RÈK-ch’n", "direction", 12, ["Which direction is the market?", "Dans quelle direction est le marché ?"]],
+["toward", "teu-OUORD", "vers", 12, ["She rode toward the village.", "Elle chevauchait vers le village."]],
+["analog", "A-neu-log", "analogique", 13, ["He still uses an analog clock.", "Il utilise encore une horloge analogique."]],
+["apparently", "eu-PA-reunt-li", "apparemment", 13, ["Apparently, he left early.", "Apparemment, il est parti tôt."]],
+["appointment", "eu-POÏNT-meunt", "rendez-vous", 13, ["I have a doctor’s appointment.", "J’ai un rendez-vous chez le médecin."]],
+["attractive", "eu-TRAK-tiv", "séduisant", 13, ["He is an attractive man.", "C’est un homme séduisant."]],
+["to avert", "to eu-VEURT", "détourner, éviter", 13, ["She averted her eyes.", "Elle a détourné les yeux."]],
+["awful", "O-f’l", "affreux", 13, ["The weather was awful.", "Le temps était affreux."]],
+["burnt", "beurnt", "brûlé", 13, ["The toast smelled burnt.", "Le pain grillé sentait le brûlé."]],
+["to choke", "to TCHÔK", "s’étouffer", 13, ["He choked on a crumb.", "Il s’est étouffé avec une miette."]],
+["combustion", "keum-BEUS-tch’n", "combustion", 13, ["Combustion produces heat.", "La combustion produit de la chaleur."]],
+["commands", "keu-MANDZ", "ordres, commandes", 13, ["The dog obeys simple commands.", "Le chien obéit à des ordres simples."]],
+["determination", "di-teur-mi-NÈÏ-ch’n", "détermination", 13, ["She showed great determination.", "Elle a fait preuve d’une grande détermination."]],
+["disaster", "di-ZAS-teur", "catastrophe", 13, ["The fire was a disaster.", "L’incendie était une catastrophe."]],
+["to eject", "to i-DJÈKT", "éjecter", 13, ["The toaster ejected the bread.", "Le grille-pain a éjecté le pain."]],
+["extremely", "iks-TRIM-li", "extrêmement", 13, ["It was extremely hot.", "Il faisait extrêmement chaud."]],
+["feminine", "FÈ-mi-nin", "féminin", 13, ["She has a feminine style.", "Elle a un style féminin."]],
+["fierce", "firs", "féroce, intense", 13, ["A fierce wind blew.", "Un vent violent soufflait."]],
+["flicker", "FLI-keur", "vacillement, vaciller", 13, ["The candle began to flicker.", "La bougie s’est mise à vaciller."]],
+["former", "FOR-meur", "ancien, précédent", 13, ["My former boss called.", "Mon ancien patron a appelé."]],
+["frequency", "FRI-kouen-si", "fréquence", 13, ["The frequency of fires is rising.", "La fréquence des incendies augmente."]],
+["furniture", "FEUR-ni-tcheur", "meubles", 13, ["The furniture is very old.", "Les meubles sont très anciens."]],
+["grimy", "GRAÏ-mi", "crasseux", 13, ["The window was grimy.", "La vitre était crasseuse."]],
+["imminent", "I-mi-neunt", "imminent", 13, ["A storm is imminent.", "Un orage est imminent."]],
+["intense", "in-TÈNS", "intense", 13, ["He felt intense pain.", "Il ressentait une douleur intense."]],
+["likeness", "LAÏK-nis", "ressemblance, portrait", 13, ["The portrait is a good likeness.", "Le portrait est très ressemblant."]],
+["overhead", "ô-veur-HÈD", "au-dessus de la tête", 13, ["A light flickered overhead.", "Une lumière vacillait au-dessus."]],
+["panicked", "PA-nikt", "paniqué", 13, ["She felt panicked.", "Elle était paniquée."]],
+["powerful", "PAOU-eur-f’l", "puissant", 13, ["It is a powerful machine.", "C’est une machine puissante."]],
+["to prevent", "to pri-VÈNT", "empêcher", 13, ["Wear a helmet to prevent injuries.", "Porte un casque pour éviter les blessures."]],
+["purse", "peurs", "sac à main", 13, ["She lost her purse.", "Elle a perdu son sac à main."]],
+["repairs", "ri-PÈRZ", "réparations", 13, ["The house needs repairs.", "La maison a besoin de réparations."]],
+["repaying", "ri-PÈÏ-ing", "remboursant, rendant", 13, ["I am repaying a debt.", "Je rembourse une dette."]],
+["routine", "rou-TIN", "routine", 13, ["It’s part of my daily routine.", "Cela fait partie de ma routine quotidienne."]],
+["scoops", "skoups", "prend à la cuillère", 13, ["She scoops the flour.", "Elle prend la farine à la cuillère."]],
+["scratch", "skratch", "égratignure, gratter", 13, ["He has a scratch on his arm.", "Il a une égratignure au bras."]],
+["slack", "slak", "mou, relâché", 13, ["His jaw went slack.", "Sa mâchoire s’est décrochée."]],
+["smoke", "smôk", "fumée", 13, ["Smoke filled the kitchen.", "La fumée a rempli la cuisine."]],
+["standards", "STAN-deurdz", "normes, critères", 13, ["She has high standards.", "Elle a des exigences élevées."]],
+["stench", "stench", "puanteur", 13, ["The stench was unbearable.", "La puanteur était insupportable."]],
+["strands", "strandz", "mèches, brins", 13, ["Strands of hair fell on her face.", "Des mèches de cheveux lui tombaient sur le visage."]],
+["suspect", "SEUS-pèkt", "suspect, soupçonner", 13, ["I suspect he’s lying.", "Je soupçonne qu’il ment."]],
+["ticking", "TI-king", "tic-tac", 13, ["I heard the ticking of the clock.", "J’ai entendu le tic-tac de l’horloge."]],
+["whirl", "ouèurl", "tourbillon", 13, ["My thoughts were in a whirl.", "Mes pensées tourbillonnaient."]],
+["wipes", "ouaïps", "essuie", 13, ["She wipes the table.", "Elle essuie la table."]],
+["wrist", "rist", "poignet", 13, ["He wore a watch on his wrist.", "Il portait une montre au poignet."]],
+["seventeenth", "SÈ-v’n-tinth", "dix-septième", 13, ["It’s a seventeenth-century house.", "C’est une maison du XVIIe siècle."]],
+["century", "SEN-tchou-ri", "siècle", 13, ["The church is a century old.", "L’église a un siècle."]],
+["silence", "SAÏ-leuns", "silence", 13, ["A heavy silence fell.", "Un lourd silence est tombé."]],
+["dangerous", "DÈÏN-djeu-reus", "dangereux", 13, ["It’s dangerous to play with fire.", "Il est dangereux de jouer avec le feu."]],
+["dirty", "DEUR-ti", "sale", 13, ["His hands were dirty.", "Ses mains étaient sales."]],
+["respect", "ri-SPÈKT", "respect", 13, ["Show some respect.", "Montre un peu de respect."]],
+["to acknowledge", "to ak-NO-lidj", "reconnaître", 14, ["He acknowledged his mistake.", "Il a reconnu son erreur."]],
+["to acquire", "to eu-KOUAÏ-eur", "acquérir", 14, ["The museum acquired a painting.", "Le musée a acquis un tableau."]],
+["antiques", "an-TIKS", "antiquités", 14, ["She sells antiques.", "Elle vend des antiquités."]],
+["appearance", "eu-PI-reuns", "apparence", 14, ["His appearance surprised me.", "Son apparence m’a surpris."]],
+["arched", "artcht", "arqué, voûté", 14, ["He raised an arched eyebrow.", "Il a levé un sourcil arqué."]],
+["authenticity", "o-then-TI-si-ti", "authenticité", 14, ["They checked its authenticity.", "Ils ont vérifié son authenticité."]],
+["awfully", "O-f’l-i", "terriblement", 14, ["It’s awfully cold today.", "Il fait terriblement froid aujourd’hui."]],
+["beauty", "BIOU-ti", "beauté", 14, ["The beauty of the hall amazed her.", "La beauté de la salle l’a émerveillée."]],
+["to browse", "to BRAOUZ", "feuilleter, parcourir", 14, ["We browsed the exhibits.", "Nous avons parcouru les expositions."]],
+["bricks", "briks", "briques", 14, ["The walls are made of bricks.", "Les murs sont en briques."]],
+["centuries", "SEN-tchou-riz", "siècles", 14, ["It has stood for centuries.", "Il est là depuis des siècles."]],
+["charming", "TCHAR-ming", "charmant", 14, ["He is a charming man.", "C’est un homme charmant."]],
+["complicated", "KOM-pli-kèï-tid", "compliqué", 14, ["It’s a complicated story.", "C’est une histoire compliquée."]],
+["convinced", "keun-VINST", "convaincu", 14, ["I’m convinced he’s right.", "Je suis convaincu qu’il a raison."]],
+["enthusiastic", "in-thou-zi-AS-tik", "enthousiaste", 14, ["She was enthusiastic about the job.", "Elle était enthousiaste pour le poste."]],
+["entranceway", "ÈN-treuns-ouèï", "entrée, vestibule", 14, ["Shoes lay in the entranceway.", "Des chaussures traînaient dans le vestibule."]],
+["ethic", "È-thik", "éthique", 14, ["He has a strong work ethic.", "Il a une grande éthique de travail."]],
+["exhibits", "ig-ZI-bits", "pièces exposées", 14, ["The museum has new exhibits.", "Le musée a de nouvelles expositions."]],
+["exterior", "ik-STI-ri-eur", "extérieur", 14, ["The exterior of the house is red.", "L’extérieur de la maison est rouge."]],
+["fancy", "FAN-si", "chic, élaboré", 14, ["It was a fancy restaurant.", "C’était un restaurant chic."]],
+["old-fashioned", "ôld-FA-ch’nd", "démodé, à l’ancienne", 14, ["She has old-fashioned manners.", "Elle a des manières à l’ancienne."]],
+["futuristic", "fiou-tcheu-RIS-tik", "futuriste", 14, ["It’s a futuristic design.", "C’est un design futuriste."]],
+["generous", "DJÈ-neu-reus", "généreux", 14, ["He is very generous.", "Il est très généreux."]],
+["genuine", "DJÈ-niou-in", "authentique, sincère", 14, ["It’s a genuine antique.", "C’est une vraie antiquité."]],
+["grin", "grin", "large sourire", 14, ["He had a wide grin.", "Il avait un grand sourire."]],
+["hoverboards", "HEU-veur-bordz", "hoverboards", 14, ["Kids rode hoverboards.", "Des enfants faisaient du hoverboard."]],
+["impressively", "im-PRÈ-siv-li", "de façon impressionnante", 14, ["She spoke impressively.", "Elle a parlé de façon impressionnante."]],
+["interior", "in-TI-ri-eur", "intérieur", 14, ["The interior is beautiful.", "L’intérieur est magnifique."]],
+["jogging", "DJO-ging", "jogging", 14, ["He goes jogging every morning.", "Il fait son jogging chaque matin."]],
+["lecture", "LÈK-tcheur", "conférence, cours", 14, ["She gave a lecture on history.", "Elle a donné une conférence sur l’histoire."]],
+["manners", "MA-neurz", "manières, savoir-vivre", 14, ["Where are your manners?", "Où sont tes bonnes manières ?"]],
+["murmur", "MEUR-meur", "murmure", 14, ["He spoke in a murmur.", "Il parlait dans un murmure."]],
+["parlor", "PAR-leur", "salon (ancien)", 14, ["They sat in the parlor.", "Ils étaient assis au salon."]],
+["portal", "POR-t’l", "portail", 14, ["It’s a portal to another world.", "C’est un portail vers un autre monde."]],
+["posing", "PÔ-zing", "posant", 14, ["He is posing for a photo.", "Il pose pour une photo."]],
+["presentation", "prè-zen-TÈÏ-ch’n", "présentation", 14, ["She gave a presentation.", "Elle a fait une présentation."]],
+["reception", "ri-SÈP-ch’n", "accueil, réception", 14, ["Please go to the reception.", "Rendez-vous à l’accueil."]],
+["rimmed", "rimd", "à monture", 14, ["She wore rimmed glasses.", "Elle portait des lunettes à monture."]],
+["settlement", "SÈ-t’l-meunt", "colonie, établissement", 14, ["It was an early settlement.", "C’était une colonie ancienne."]],
+["spotty", "SPO-ti", "inégal, irrégulier", 14, ["The signal was spotty.", "Le signal était irrégulier."]],
+["striped", "straïpt", "rayé", 14, ["He wore a striped shirt.", "Il portait une chemise rayée."]],
+["suspenders", "seu-SPEN-deurz", "bretelles", 14, ["He wore suspenders.", "Il portait des bretelles."]],
+["tentatively", "TEN-teu-tiv-li", "timidement, prudemment", 14, ["She smiled tentatively.", "Elle a souri timidement."]],
+["tweed", "touid", "tweed", 14, ["He wore a tweed jacket.", "Il portait une veste en tweed."]],
+["trousers", "TRAOU-zeurz", "pantalon", 14, ["His trousers were too short.", "Son pantalon était trop court."]],
+["twinkle", "TOUIN-k’l", "scintillement", 14, ["There was a twinkle in his eye.", "Il y avait une lueur dans son regard."]],
+["verifying", "VÈ-ri-faï-ing", "vérifiant", 14, ["She was verifying the facts.", "Elle vérifiait les faits."]],
+["utmost", "EUT-môst", "le plus grand", 14, ["It’s of the utmost importance.", "C’est de la plus haute importance."]],
+["wealth", "ouèlth", "richesse", 14, ["His wealth was enormous.", "Sa richesse était énorme."]],
+["willing", "OUI-ling", "prêt, disposé", 14, ["I’m willing to help.", "Je suis prêt à aider."]],
+["anxiously", "ANK-cheus-li", "avec anxiété", 15, ["She waited anxiously.", "Elle attendait avec anxiété."]],
+["approval", "eu-PROU-v’l", "approbation", 15, ["He nodded in approval.", "Il a hoché la tête en signe d’approbation."]],
+["to barter", "to BAR-teur", "troquer", 15, ["They bartered eggs for cloth.", "Ils ont troqué des œufs contre du tissu."]],
+["bedchamber", "BÈD-tchèïm-beur", "chambre à coucher (ancien)", 15, ["The doctor entered the bedchamber.", "Le médecin est entré dans la chambre."]],
+["bloodied", "BLEU-did", "ensanglanté", 15, ["He had a bloodied nose.", "Il avait le nez en sang."]],
+["bloodstains", "BLEUD-stèïnz", "taches de sang", 15, ["There were bloodstains on the sheet.", "Il y avait des taches de sang sur le drap."]],
+["bruises", "BROU-ziz", "bleus, contusions", 15, ["Her arms were covered in bruises.", "Ses bras étaient couverts de bleus."]],
+["clamps", "klamps", "pinces", 15, ["The doctor used metal clamps.", "Le médecin a utilisé des pinces en métal."]],
+["desperate", "DÈS-peu-rit", "désespéré", 15, ["They made a desperate attempt.", "Ils ont fait une tentative désespérée."]],
+["doublet", "DEU-blit", "pourpoint (veste ancienne)", 15, ["He wore a velvet doublet.", "Il portait un pourpoint de velours."]],
+["drain", "drèïn", "drain, vider", 15, ["The water drained away.", "L’eau s’est écoulée."]],
+["drips", "drips", "gouttes, goutte à goutte", 15, ["Sweat drips from his chin.", "La sueur dégouline de son menton."]],
+["dreaded", "DRÈ-did", "redouté", 15, ["The dreaded news arrived.", "La nouvelle redoutée est arrivée."]],
+["elbow", "ÈL-bô", "coude", 15, ["She hit her elbow on the door.", "Elle s’est cogné le coude à la porte."]],
+["to extract", "to iks-TRAKT", "extraire", 15, ["The dentist extracted a tooth.", "Le dentiste a extrait une dent."]],
+["forceps", "FOR-sèps", "forceps, pinces", 15, ["He held a pair of forceps.", "Il tenait un forceps."]],
+["forearm", "FOR-arm", "avant-bras", 15, ["There was a cut on her forearm.", "Elle avait une coupure à l’avant-bras."]],
+["furnace", "FEUR-nis", "fournaise, chaudière", 15, ["It was hot as a furnace.", "Il faisait chaud comme dans une fournaise."]],
+["goodman", "GOUD-meun", "maître (titre ancien)", 15, ["Goodman Hatch greeted them.", "Le maître Hatch les a accueillis."]],
+["guttural", "GEU-teu-r’l", "guttural", 15, ["He had a guttural voice.", "Il avait une voix gutturale."]],
+["humors", "HIOU-meurz", "humeurs (médecine ancienne)", 15, ["Old doctors balanced the humors.", "Les anciens médecins équilibraient les humeurs."]],
+["impatiently", "im-PÈÏ-chent-li", "avec impatience", 15, ["He tapped his foot impatiently.", "Il tapait du pied avec impatience."]],
+["liquid", "LI-kouid", "liquide", 15, ["Pour the liquid into the cup.", "Verse le liquide dans la tasse."]],
+["magnanimously", "mag-NA-ni-meus-li", "généreusement", 15, ["He magnanimously forgave them.", "Il leur a généreusement pardonné."]],
+["madness", "MAD-nis", "folie", 15, ["It was pure madness.", "C’était de la pure folie."]],
+["overstepping", "ô-veur-STÈ-ping", "outrepassant", 15, ["She feared she was overstepping.", "Elle craignait d’outrepasser ses droits."]],
+["ownership", "Ô-neur-chip", "propriété", 15, ["Who has ownership of the land?", "Qui est propriétaire du terrain ?"]],
+["payment", "PÈÏ-meunt", "paiement", 15, ["He demanded payment.", "Il a exigé le paiement."]],
+["razor", "RÈÏ-zeur", "rasoir", 15, ["He shaved with a razor.", "Il se rasait avec un rasoir."]],
+["reaper", "RI-peur", "faucheur", 15, ["The Grim Reaper came for him.", "La Faucheuse est venue le chercher."]],
+["scissors", "SI-zeurz", "ciseaux", 15, ["Hand me the scissors.", "Passe-moi les ciseaux."]],
+["satin", "SA-tin", "satin", 15, ["She wore a satin dress.", "Elle portait une robe en satin."]],
+["scent", "sènt", "odeur, parfum", 15, ["I love the scent of roses.", "J’aime le parfum des roses."]],
+["shudder", "CHEU-deur", "frisson, frémir", 15, ["He felt a shudder of fear.", "Il a ressenti un frisson de peur."]],
+["sinking", "SING-king", "qui sombre", 15, ["She had a sinking feeling.", "Elle avait un mauvais pressentiment."]],
+["sockets", "SO-kits", "orbites, prises", 15, ["His eyes were sunk in their sockets.", "Ses yeux étaient enfoncés dans leurs orbites."]],
+["spoon", "spoun", "cuillère", 15, ["Stir with a spoon.", "Remue avec une cuillère."]],
+["steed", "stid", "destrier, cheval (littéraire)", 15, ["The knight mounted his steed.", "Le chevalier a enfourché son destrier."]],
+["surgical", "SEUR-dji-k’l", "chirurgical", 15, ["He used surgical tools.", "Il utilisait des instruments chirurgicaux."]],
+["sweaty", "SOUÈ-ti", "en sueur", 15, ["His hands were sweaty.", "Ses mains étaient moites."]],
+["thankfully", "THANK-f’l-i", "heureusement", 15, ["Thankfully, no one was hurt.", "Heureusement, personne n’a été blessé."]],
+["tilts", "tiltz", "incline", 15, ["She tilts her head.", "Elle incline la tête."]],
+["townsfolk", "TAOUNZ-fôk", "habitants de la ville", 15, ["The townsfolk gathered.", "Les gens de la ville se sont rassemblés."]],
+["trimmed", "trimd", "taillé, orné", 15, ["His beard was neatly trimmed.", "Sa barbe était soigneusement taillée."]],
+["withdraws", "ouith-DROZ", "retire, se retire", 15, ["He withdraws his hand.", "Il retire sa main."]],
+["wince", "ouins", "grimace de douleur", 15, ["She gave a wince of pain.", "Elle a grimacé de douleur."]],
+["wound", "ouound", "blessure, plaie", 15, ["The wound is deep.", "La plaie est profonde."]],
+["unbalanced", "eun-BA-leunst", "déséquilibré", 15, ["The scale was unbalanced.", "La balance était déséquilibrée."]],
+["precious", "PRÈ-cheus", "précieux", 15, ["Time is precious.", "Le temps est précieux."]],
+["graying", "GRÈÏ-ing", "grisonnant", 15, ["He had graying hair.", "Il avait les cheveux grisonnants."]],
+["anxious look", "ANK-cheus louk", "air inquiet", 15, ["She gave him an anxious look.", "Elle lui a lancé un regard inquiet."]],
+["accord", "eu-KORD", "accord, de son plein gré", 16, ["He left of his own accord.", "Il est parti de son plein gré."]],
+["amazement", "eu-MÈÏZ-meunt", "stupéfaction", 16, ["She stared in amazement.", "Elle regardait, stupéfaite."]],
+["barely", "BÈR-li", "à peine", 16, ["I could barely see.", "Je voyais à peine."]],
+["berth", "beurth", "couchette, mouillage", 16, ["He gave the wolf a wide berth.", "Il a évité le loup en gardant ses distances."]],
+["bloodstained", "BLEUD-stèïnd", "taché de sang", 16, ["A bloodstained shirt lay there.", "Une chemise tachée de sang gisait là."]],
+["coherent", "kô-HI-reunt", "cohérent", 16, ["He wasn’t coherent.", "Il n’était pas cohérent."]],
+["croaks", "krôks", "coasse, dit d’une voix rauque", 16, ["She croaks a few words.", "Elle dit quelques mots d’une voix rauque."]],
+["curious", "KYOU-ri-eus", "curieux", 16, ["She was curious about the house.", "Elle était curieuse de la maison."]],
+["disquieting", "dis-KOUAÏ-eu-ting", "troublant", 16, ["It was a disquieting sight.", "C’était un spectacle troublant."]],
+["doubt", "daout", "doute", 16, ["I have no doubt.", "Je n’ai aucun doute."]],
+["equipment", "i-KOUIP-meunt", "équipement", 16, ["The doctor packed his equipment.", "Le médecin a rangé son matériel."]],
+["fixes", "FIK-siz", "répare, fixe", 16, ["He fixes the door.", "Il répare la porte."]],
+["flashes", "FLA-chiz", "éclairs, lueurs", 16, ["Flashes of light filled the room.", "Des éclairs de lumière emplissaient la pièce."]],
+["flying", "FLAÏ-ing", "volant", 16, ["Objects were flying across the room.", "Des objets volaient à travers la pièce."]],
+["frightened", "FRAÏ-t’nd", "effrayé", 16, ["The child was frightened.", "L’enfant était effrayé."]],
+["furious", "FYOU-ri-eus", "furieux", 16, ["He was furious with her.", "Il était furieux contre elle."]],
+["gasps", "gasps", "halètements, souffle coupé", 16, ["The crowd let out gasps.", "La foule a poussé des cris de surprise."]],
+["grumbles", "GREUM-b’lz", "grommelle", 16, ["He grumbles about the weather.", "Il grommelle à propos du temps."]],
+["heals", "hilz", "guérit", 16, ["Time heals all wounds.", "Le temps guérit toutes les blessures."]],
+["heralds", "HÈ-reuldz", "annonce, héraut", 16, ["The bell heralds a new day.", "La cloche annonce un nouveau jour."]],
+["important", "im-POR-teunt", "important", 16, ["It’s an important matter.", "C’est une affaire importante."]],
+["improvement", "im-PROUV-meunt", "amélioration", 16, ["There’s been an improvement.", "Il y a eu une amélioration."]],
+["injuring", "IN-djeu-ring", "blessant", 16, ["He is injuring his hand.", "Il se blesse la main."]],
+["knees", "niz", "genoux", 16, ["She fell to her knees.", "Elle est tombée à genoux."]],
+["levitating", "LÈ-vi-tèï-ting", "en lévitation", 16, ["The table was levitating.", "La table était en lévitation."]],
+["melted", "MÈL-tid", "fondu", 16, ["The snow had melted.", "La neige avait fondu."]],
+["moans", "mônz", "gémissements", 16, ["Her moans filled the room.", "Ses gémissements emplissaient la pièce."]],
+["natural", "NA-tcheu-r’l", "naturel", 16, ["It’s a natural remedy.", "C’est un remède naturel."]],
+["occupants", "O-kyeu-peunts", "occupants", 16, ["The occupants fled.", "Les occupants se sont enfuis."]],
+["possession", "peu-ZÈ-ch’n", "possession", 16, ["He was in possession of a key.", "Il avait une clé en sa possession."]],
+["recommended", "rè-keu-MEN-did", "recommandé", 16, ["The doctor recommended rest.", "Le médecin a recommandé du repos."]],
+["recovered", "ri-KEU-veurd", "rétabli", 16, ["She recovered quickly.", "Elle s’est vite rétablie."]],
+["recovery", "ri-KEU-veu-ri", "guérison", 16, ["We wish you a speedy recovery.", "Nous te souhaitons un prompt rétablissement."]],
+["reverend", "RÈ-veu-reund", "révérend", 16, ["The reverend gave a sermon.", "Le révérend a fait un sermon."]],
+["sizzle", "SI-z’l", "grésillement", 16, ["I heard the sizzle of bacon.", "J’ai entendu le grésillement du bacon."]],
+["softly", "SOFT-li", "doucement", 16, ["She spoke softly.", "Elle parlait doucement."]],
+["stares", "stèrz", "regards fixes", 16, ["She ignored his stares.", "Elle a ignoré ses regards fixes."]],
+["strip", "strip", "bande, lanière", 16, ["She tore a strip of cloth.", "Elle a déchiré une bande de tissu."]],
+["surviving", "seur-VAÏ-ving", "survivant", 16, ["The surviving children were safe.", "Les enfants survivants étaient saufs."]],
+["thirsty", "THEURS-ti", "assoiffé", 16, ["I’m thirsty.", "J’ai soif."]],
+["unlikely", "eun-LAÏK-li", "peu probable", 16, ["It’s unlikely to rain.", "Il est peu probable qu’il pleuve."]],
+["vigil", "VI-djil", "veillée", 16, ["She kept a vigil by his bed.", "Elle l’a veillé à son chevet."]],
+["violently", "VAÏ-eu-leunt-li", "violemment", 16, ["The bed shook violently.", "Le lit a tremblé violemment."]],
+["wrack", "rak", "ruine, tourment", 16, ["The house went to wrack and ruin.", "La maison est tombée en ruine."]],
+["shaking", "CHÈÏ-king", "tremblant", 16, ["His hands were shaking.", "Ses mains tremblaient."]],
+["tired", "taï-eurd", "fatigué", 16, ["I’m tired.", "Je suis fatigué."]],
+["to treat", "to TRIT", "soigner, traiter", 16, ["They treated the wound.", "Ils ont soigné la plaie."]],
+["brain", "brèïn", "cerveau", 16, ["The brain controls the body.", "Le cerveau contrôle le corps."]],
+["bench", "bentch", "banc", 16, ["They sat on a bench.", "Ils se sont assis sur un banc."]],
+["to repeat", "to ri-PIT", "répéter", 16, ["Please repeat that.", "Répète ça, s’il te plaît."]],
+["adjoining", "eu-DJOÏ-ning", "attenant, voisin", 17, ["The adjoining room was empty.", "La pièce voisine était vide."]],
+["aroma", "eu-RÔ-ma", "arôme", 17, ["The aroma of coffee filled the kitchen.", "L’arôme du café emplissait la cuisine."]],
+["battery", "BA-teu-ri", "batterie, pile", 17, ["The battery is dead.", "La batterie est vide."]],
+["blackness", "BLAK-nis", "obscurité", 17, ["She fell into blackness.", "Elle a sombré dans l’obscurité."]],
+["bulbs", "beulbz", "ampoules", 17, ["The bulbs flickered.", "Les ampoules ont vacillé."]],
+["bulging", "BEUL-djing", "gonflé, saillant", 17, ["The bag was bulging with food.", "Le sac débordait de nourriture."]],
+["bursts", "beurstz", "éclate, jaillit", 17, ["He bursts into the room.", "Il fait irruption dans la pièce."]],
+["caked", "kèïkt", "incrusté, couvert", 17, ["Her boots were caked with mud.", "Ses bottes étaient couvertes de boue."]],
+["capable", "KÈÏ-peu-b’l", "capable", 17, ["She is a capable nurse.", "C’est une infirmière compétente."]],
+["cheerfully", "TCHIR-f’l-i", "gaiement", 17, ["She hummed cheerfully.", "Elle fredonnait gaiement."]],
+["clinging", "KLING-ing", "accroché", 17, ["The child was clinging to her.", "L’enfant s’accrochait à elle."]],
+["coolly", "KOUL-i", "froidement", 17, ["He answered coolly.", "Il a répondu froidement."]],
+["compelled", "keum-PÈLD", "contraint", 17, ["She felt compelled to speak.", "Elle se sentait obligée de parler."]],
+["dimly", "DIM-li", "faiblement", 17, ["The room was dimly lit.", "La pièce était faiblement éclairée."]],
+["discussion", "dis-KEU-ch’n", "discussion", 17, ["We had a long discussion.", "Nous avons eu une longue discussion."]],
+["firstborn", "FEURST-born", "premier-né", 17, ["Their firstborn was a girl.", "Leur premier enfant était une fille."]],
+["fixture", "FIKS-tcheur", "installation fixe", 17, ["The light fixture was old.", "Le luminaire était ancien."]],
+["flowery", "FLAOU-eu-ri", "fleuri", 17, ["She wore a flowery dress.", "Elle portait une robe fleurie."]],
+["frail", "frèïl", "frêle", 17, ["The old woman looked frail.", "La vieille dame avait l’air frêle."]],
+["garbage", "GAR-bidj", "ordures", 17, ["Take out the garbage.", "Sors les poubelles."]],
+["garlic", "GAR-lik", "ail", 17, ["Add some garlic.", "Ajoute de l’ail."]],
+["heartily", "HAR-ti-li", "de bon cœur", 17, ["He laughed heartily.", "Il a ri de bon cœur."]],
+["illuminated", "i-LOU-mi-nèï-tid", "éclairé", 17, ["The street was illuminated.", "La rue était éclairée."]],
+["ketchup", "KÈ-tcheup", "ketchup", 17, ["Pass the ketchup.", "Passe le ketchup."]],
+["leaps", "lips", "bondit", 17, ["His heart leaps.", "Son cœur bondit."]],
+["medications", "mè-di-KÈÏ-ch’nz", "médicaments", 17, ["She takes several medications.", "Elle prend plusieurs médicaments."]],
+["narrows", "NA-rôz", "rétrécit", 17, ["She narrows her eyes.", "Elle plisse les yeux."]],
+["passion", "PA-ch’n", "passion", 17, ["He has a passion for music.", "Il a une passion pour la musique."]],
+["plunged", "pleundjd", "plongé", 17, ["The room was plunged into darkness.", "La pièce a été plongée dans l’obscurité."]],
+["presence", "PRÈ-zeuns", "présence", 17, ["I felt a presence behind me.", "J’ai senti une présence derrière moi."]],
+["pressure", "PRÈ-cheur", "pression", 17, ["He felt a lot of pressure.", "Il ressentait beaucoup de pression."]],
+["raging", "RÈÏ-djing", "déchaîné", 17, ["A raging fire burned the barn.", "Un incendie violent a détruit la grange."]],
+["refrigerator", "ri-FRI-djeu-rèï-teur", "réfrigérateur", 17, ["The milk is in the refrigerator.", "Le lait est dans le réfrigérateur."]],
+["rightfully", "RAÏT-f’l-i", "à juste titre", 17, ["The house rightfully belongs to her.", "La maison lui revient de droit."]],
+["salty", "SOL-ti", "salé", 17, ["The soup is too salty.", "La soupe est trop salée."]],
+["sanitized", "SA-ni-taïzd", "désinfecté", 17, ["The table was sanitized.", "La table était désinfectée."]],
+["satisfying", "SA-tis-faï-ing", "satisfaisant", 17, ["It was a satisfying meal.", "C’était un repas satisfaisant."]],
+["scarlet", "SKAR-lit", "écarlate", 17, ["She wore a scarlet cloak.", "Elle portait une cape écarlate."]],
+["screeches", "SKRI-tchiz", "crissements, cris aigus", 17, ["The brakes let out screeches.", "Les freins ont poussé des crissements."]],
+["scrubbing", "SKREU-bing", "frottant", 17, ["She was scrubbing the floor.", "Elle frottait le sol."]],
+["selfish", "SÈL-fich", "égoïste", 17, ["Don’t be so selfish.", "Ne sois pas si égoïste."]],
+["shuffling", "CHEU-fling", "traînant les pieds", 17, ["I heard shuffling footsteps.", "J’ai entendu des pas traînants."]],
+["simmering", "SI-meu-ring", "mijotant", 17, ["A stew was simmering on the stove.", "Un ragoût mijotait sur la plaque."]],
+["sponged", "speundjd", "épongé", 17, ["She sponged the counter.", "Elle a épongé le comptoir."]],
+["supermarket", "SOU-peur-mar-kit", "supermarché", 17, ["I went to the supermarket.", "Je suis allé au supermarché."]],
+["throttle", "THRO-t’l", "étrangler, accélérateur", 17, ["The vine threatened to throttle the tree.", "La liane menaçait d’étrangler l’arbre."]],
+["unsteady", "eun-STÈ-di", "instable, chancelant", 17, ["He was unsteady on his feet.", "Il était chancelant sur ses jambes."]],
+["watery", "OUO-teu-ri", "aqueux, dilué", 17, ["The soup was watery.", "La soupe était trop liquide."]],
+["wiring", "OUAÏ-eu-ring", "câblage", 17, ["The wiring is old.", "Le câblage est ancien."]],
+["damage", "DA-midj", "dégâts", 17, ["The storm caused damage.", "La tempête a causé des dégâts."]],
+["cleaning", "KLI-ning", "nettoyage", 17, ["Cleaning takes hours.", "Le nettoyage prend des heures."]],
+["absurd", "ab-SEURD", "absurde", 18, ["That’s an absurd idea.", "C’est une idée absurde."]],
+["accusations", "a-kyou-ZÈÏ-ch’nz", "accusations", 18, ["He denied the accusations.", "Il a nié les accusations."]],
+["aided", "È-did", "aidé", 18, ["She was aided by a friend.", "Elle a été aidée par une amie."]],
+["arising", "eu-RAÏ-zing", "survenant", 18, ["Problems arising from the move.", "Des problèmes liés au déménagement."]],
+["arrested", "eu-RÈS-tid", "arrêté", 18, ["He was arrested last night.", "Il a été arrêté hier soir."]],
+["befell", "bi-FÈL", "survint, arriva à", 18, ["Misfortune befell the family.", "Le malheur s’est abattu sur la famille."]],
+["to blink", "to BLINK", "cligner des yeux", 18, ["She blinked in the light.", "Elle a cligné des yeux dans la lumière."]],
+["boiling", "BOÏ-ling", "bouillant", 18, ["Boiling water spilled.", "De l’eau bouillante s’est renversée."]],
+["boots", "bouts", "bottes", 18, ["He wore muddy boots.", "Il portait des bottes boueuses."]],
+["cemetery", "SÈ-meu-tè-ri", "cimetière", 18, ["They walked through the cemetery.", "Ils ont traversé le cimetière."]],
+["chanting", "TCHAN-ting", "psalmodiant, scandant", 18, ["The crowd was chanting.", "La foule scandait."]],
+["chills", "tchilz", "frissons", 18, ["The story gave me chills.", "L’histoire m’a donné des frissons."]],
+["cloaked", "klôkt", "drapé, enveloppé", 18, ["A cloaked figure appeared.", "Une silhouette encapuchonnée est apparue."]],
+["comforted", "KEUM-feur-tid", "réconforté", 18, ["She comforted the child.", "Elle a réconforté l’enfant."]],
+["to consort", "to keun-SORT", "fréquenter", 18, ["He consorted with thieves.", "Il fréquentait des voleurs."]],
+["daylight", "DÈÏ-laït", "lumière du jour", 18, ["We left at daylight.", "Nous sommes partis au lever du jour."]],
+["desire", "di-ZAÏ-eur", "désir", 18, ["He felt a strong desire to leave.", "Il ressentait un fort désir de partir."]],
+["dismissed", "dis-MIST", "écarté, congédié", 18, ["She dismissed his fears.", "Elle a écarté ses craintes."]],
+["displeasure", "dis-PLÈ-jeur", "mécontentement", 18, ["He showed his displeasure.", "Il a montré son mécontentement."]],
+["escorts", "ÈS-kortz", "escorte, accompagne", 18, ["He escorts her home.", "Il la raccompagne chez elle."]],
+["fables", "FÈÏ-b’lz", "fables", 18, ["Children love fables.", "Les enfants aiment les fables."]],
+["to freeze", "to FRIZ", "geler, se figer", 18, ["She froze in place.", "Elle s’est figée sur place."]],
+["gleam", "glim", "lueur", 18, ["A gleam of light shone.", "Une lueur brillait."]],
+["graves", "grèïvz", "tombes", 18, ["Old graves lay in the field.", "De vieilles tombes se trouvaient dans le champ."]],
+["gripping", "GRI-ping", "agrippant, captivant", 18, ["He was gripping the rope.", "Il agrippait la corde."]],
+["guilt", "guilt", "culpabilité", 18, ["She felt a pang of guilt.", "Elle a ressenti un pincement de culpabilité."]],
+["hexes", "HÈK-siz", "sorts, maléfices", 18, ["They believed in hexes.", "Ils croyaient aux maléfices."]],
+["incredulously", "in-KRÈ-dyou-leus-li", "avec incrédulité", 18, ["She stared incredulously.", "Elle regardait avec incrédulité."]],
+["knits", "nits", "tricote, fronce", 18, ["He knits his brow.", "Il fronce les sourcils."]],
+["lantern", "LAN-teurn", "lanterne", 18, ["He carried a lantern.", "Il portait une lanterne."]],
+["madman", "MAD-meun", "fou", 18, ["The madman ran into the street.", "Le fou a couru dans la rue."]],
+["mistaken", "mis-TÈÏ-keun", "dans l’erreur", 18, ["You’re mistaken.", "Tu te trompes."]],
+["noble", "NÔ-b’l", "noble", 18, ["He was of noble birth.", "Il était de naissance noble."]],
+["plight", "plaït", "situation critique", 18, ["She pitied their plight.", "Elle plaignait leur sort."]],
+["prayers", "prèrz", "prières", 18, ["They said their prayers.", "Ils ont dit leurs prières."]],
+["purposeful", "PEUR-peus-f’l", "résolu", 18, ["She walked with purposeful steps.", "Elle marchait d’un pas résolu."]],
+["to quicken", "to KOUI-keun", "s’accélérer", 18, ["His pulse quickened.", "Son pouls s’est accéléré."]],
+["roaming", "RÔ-ming", "errant", 18, ["Wolves were roaming the woods.", "Des loups rôdaient dans les bois."]],
+["sagging", "SA-guing", "affaissé", 18, ["The roof was sagging.", "Le toit s’affaissait."]],
+["scalds", "skoldz", "ébouillante", 18, ["Hot water scalds his hand.", "L’eau chaude lui ébouillante la main."]],
+["shaken", "CHÈÏ-keun", "secoué, bouleversé", 18, ["She was badly shaken.", "Elle était très secouée."]],
+["sways", "souèïz", "se balance, oscille", 18, ["The tree sways in the wind.", "L’arbre se balance dans le vent."]],
+["thudding", "THEU-ding", "battant sourdement", 18, ["My heart was thudding.", "Mon cœur battait fort."]],
+["travesty", "TRA-ves-ti", "parodie, injustice", 18, ["It was a travesty of justice.", "C’était une parodie de justice."]],
+["venture", "VEN-tcheur", "s’aventurer, entreprise", 18, ["They ventured into the woods.", "Ils se sont aventurés dans les bois."]],
+["verily", "VÈ-ri-li", "en vérité (archaïque)", 18, ["Verily, I say unto you.", "En vérité, je vous le dis."]],
+["wifely", "OUAÏF-li", "d’épouse", 18, ["She did her wifely duties.", "Elle accomplissait ses devoirs d’épouse."]],
+["wooded", "OU-did", "boisé", 18, ["It’s a wooded area.", "C’est une zone boisée."]],
+["woods", "oudz", "bois, forêt", 18, ["They walked in the woods.", "Ils marchaient dans les bois."]],
+["spell", "spèl", "sort, charme", 18, ["The witch cast a spell.", "La sorcière a jeté un sort."]]
 ];
 var EPI=84;
 function chl(n){return n===0?"Prologue":n===EPI?"Épilogue":"Chapitre "+n}
@@ -1019,10 +1517,11 @@ function faceHTML(cls,suit,main,sub,tag,rank){
 }
 function render(){
   var html="",n=0,last=-1;
+  var sig=state.filter+"|"+state.ess+"|"+state.due+"|"+state.shuffled;if(state.limit==null||sig!==state.sig){state.sig=sig;state.limit=60}
   state.order.forEach(function(i){
     var d=DATA[i];
     if(state.filter!=="all"&&String(d[3])!==state.filter)return;if(state.ess&&!ESS[d[0]])return;if(state.due&&!isDue(i))return;
-    n++;
+    n++;if(n>state.limit)return;
     if(state.filter==="all"&&!state.shuffled&&d[3]!==last){last=d[3];html+='<h2 class="chap">'+chl(d[3])+' <button class="chip dn" type="button" data-ch="'+d[3]+'" aria-pressed="'+(!!ST.done[d[3]])+'">'+(ST.done[d[3]]?"✓ lu":"Marquer comme lu")+'</button></h2>';}
     var exTag=d[4]?d[4][0]+" — "+d[4][1]:"",cls=ST.known[i]===1?"kd":ST.known[i]===0?"ku":"",su=SUITKEYS[(d[3]+3)%4],tag=chl(d[3]),rank=d[0].replace(/^(to|the)\s+/,"").charAt(0).toUpperCase();
     var inner=state.frFirst?faceHTML("front",su,d[2],"",tag,rank)+faceHTML("back",su,d[0],d[1],exTag,rank)
@@ -1032,6 +1531,7 @@ function render(){
   });
   grid.innerHTML=html;
   count.textContent=n+" cartes";stats();
+  var mb=document.getElementById("morebar");mb.style.display=n>state.limit?"flex":"none";document.getElementById("more").textContent="Afficher 60 cartes de plus ("+(n-state.limit)+" restantes)";
 }
 function buildFilters(){
   var h='<select id="fsel" class="chip" aria-label="Chapitre"><option value="all">Tous les chapitres</option>';
@@ -1314,6 +1814,56 @@ var ESS={};["to scour", "unmarked grave", "burned at the stake", "to lurk", "cou
 var DAY=86400000,INT=[0,600000,DAY,3*DAY,7*DAY,21*DAY];
 function srs(i,ok){var b=ST.box[i]||1;b=ok?Math.min(5,b+1):1;ST.box[i]=b;ST.due[i]=Date.now()+INT[b]}
 function isDue(i){return ST.box[i]!=null&&ST.due[i]<=Date.now()}
+var study={on:false,list:[],pos:0},sv=document.getElementById("sv");
+document.getElementById("more").addEventListener("click",function(){state.limit+=60;render()});
+function studyList(){return state.order.filter(function(i){var d=DATA[i];if(state.filter!=="all"&&String(d[3])!==state.filter)return false;if(state.ess&&!ESS[d[0]])return false;if(state.due&&!isDue(i))return false;return true})}
+function showStudy(){
+  if(!study.list.length){sv.innerHTML='<p class="count" style="text-align:center">Aucune carte dans ce filtre.</p>';return}
+  var i=study.list[study.pos],d=DATA[i],exTag=d[4]?d[4][0]+" — "+d[4][1]:"",cls=ST.known[i]===1?"kd":ST.known[i]===0?"ku":"",su=SUITKEYS[(d[3]+3)%4],tag=chl(d[3]),rank=d[0].replace(/^(to|the)\s+/,"").charAt(0).toUpperCase();
+  var inner=state.frFirst?faceHTML("front",su,d[2],"",tag,rank)+faceHTML("back",su,d[0],d[1],exTag,rank):faceHTML("front",su,d[0],d[1],tag,rank)+faceHTML("back",su,d[2],d[0],exTag,rank);
+  var n=study.list.length;
+  sv.innerHTML='<div class="prg" role="progressbar" aria-valuemin="1" aria-valuemax="'+n+'" aria-valuenow="'+(study.pos+1)+'"><i style="width:'+((study.pos+1)/n*100)+'%"></i></div><p class="pos">Carte '+(study.pos+1)+' / '+n+'</p>'+
+    '<div class="cw '+cls+'"><button class="card" type="button" aria-pressed="false" aria-label="Carte '+d[0]+'"><span class="in">'+inner+'</span></button><button class="spk" type="button" data-i="'+i+'" aria-label="Écouter '+d[0]+'">🔊</button></div>'+
+    '<div class="ctl"><button class="chip" type="button" data-s="prev" aria-label="Carte précédente">◀</button><button class="chip no" type="button" data-s="no">✗ À revoir</button><button class="chip yes" type="button" data-s="yes">✓ Je sais</button><button class="chip" type="button" data-s="next" aria-label="Carte suivante">▶</button></div>'+
+    '<p class="tip">Clavier : espace = retourner · ← → = naviguer · J = à revoir · K = je sais</p>';
+}
+function studyAct(a){
+  var i=study.list[study.pos];
+  if(a==="prev")study.pos=Math.max(0,study.pos-1);
+  else if(a==="next")study.pos=Math.min(study.list.length-1,study.pos+1);
+  else if(a==="flip"){var c=sv.querySelector(".card");if(c){var on=c.classList.toggle("flipped");c.setAttribute("aria-pressed",on);if(on&&autoSound)speak(DATA[i][0])}return}
+  else if(a==="yes"||a==="no"){if(i==null)return;var ok=a==="yes"?1:0;ST.known[i]=ok;srs(i,!!ok);if(!ok)ST.miss[i]=(ST.miss[i]||0)+1;else delete ST.miss[i];save();stats();if(study.pos<study.list.length-1)study.pos++}
+  showStudy();
+}
+sv.addEventListener("click",function(e){
+  var c=e.target.closest(".card");
+  if(c){var on=c.classList.toggle("flipped");c.setAttribute("aria-pressed",on);if(on&&autoSound)speak(DATA[study.list[study.pos]][0]);return}
+  var b=e.target.closest(".spk");if(b){speak(DATA[b.dataset.i][0]);return}
+  var a=e.target.closest("[data-s]");if(a)studyAct(a.dataset.s);
+});
+var tx=null;
+sv.addEventListener("touchstart",function(e){tx=e.changedTouches[0].clientX},{passive:true});
+sv.addEventListener("touchend",function(e){if(tx==null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)studyAct(dx<0?"next":"prev")},{passive:true});
+document.addEventListener("keydown",function(e){
+  if(!study.on||e.ctrlKey||e.metaKey||e.altKey)return;
+  var t=e.target,tn=t.tagName;if(tn==="INPUT"||tn==="SELECT"||tn==="TEXTAREA")return;
+  var k=e.key;
+  if(k==="ArrowRight"){e.preventDefault();studyAct("next")}
+  else if(k==="ArrowLeft"){e.preventDefault();studyAct("prev")}
+  else if(k==="ArrowUp"||k==="ArrowDown"){e.preventDefault();studyAct("flip")}
+  else if(k==="j"||k==="J")studyAct("no");
+  else if(k==="k"||k==="K")studyAct("yes");
+  else if((k===" "||k==="Enter")&&tn!=="BUTTON"){e.preventDefault();studyAct("flip")}
+});
+document.getElementById("study").addEventListener("click",function(){
+  study.on=!study.on;this.setAttribute("aria-pressed",study.on);this.textContent=study.on?"Quitter le mode étude":"Mode étude";
+  grid.style.display=study.on?"none":"";sv.style.display=study.on?"block":"none";
+  document.getElementById("morebar").style.display="none";
+  if(study.on){study.list=studyList();study.pos=0;showStudy()}else render();
+});
+var _render=render;
+render=function(){var before=state.sig;_render();if(study.on){study.list=studyList();if(state.sig!==before)study.pos=0;study.pos=Math.min(study.pos,Math.max(0,study.list.length-1));showStudy();document.getElementById("morebar").style.display="none"}};
+
 document.getElementById("ess").textContent="Essentiels ("+DATA.filter(function(d){return ESS[d[0]]}).length+")";
 
 
